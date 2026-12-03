@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Парфюмерный бутик "Aroma"</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="logo">✨ AROMA</div>
+        <div class="header-controls">
+            <button class="theme-btn" onclick="toggleTheme()" title="Сменить тему">🌓</button>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 Корзина (<span id="cart-count">0</span>)
+            </div>
+        </div>
+    </header>
+
+    <!-- Баннер -->
+    <section class="hero">
+        <h1>Ваш уникальный аромат</h1>
+        <p>Оригинальная парфюмерия с доставкой по всей России</p>
+    </section>
+
+    <!-- Фильтры -->
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all')">Все ароматы</button>
+        <button class="filter-btn" onclick="filterProducts('women')">Женские</button>
+        <button class="filter-btn" onclick="filterProducts('men')">Мужские</button>
+    </div>
+
+    <!-- Сетка с товарами -->
+    <main class="products" id="products-grid">
+        <!-- 1. Gucci Flora -->
+        <div class="product-card" data-category="women">
+            <div class="badge">Хит</div>
+            <div class="img-wrapper"><img src="https://avatars.mds.yandex.net/i?id=c2d9eb2e1fe6546c6572358977baa7d05bd64189-8231357-images-thumbs&n=13" alt="Gucci Flora"></div>
+            <div class="card-info">
+                <span class="category">Gucci</span>
+                <h3>Gucci Flora Gorgeous Gardenia</h3>
+                <div class="price-row">
+                    <span class="price">12 500 ₽</span>
+                    <button class="more-btn" onclick="showDetails('Gucci Flora', 'Яркий, жизнерадостный и цветочный аромат. Ноты: груша, красные ягоды, гардения, жасмин и коричневый сахар.')">Подробнее →</button>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Gucci Flora', 12500)">В корзину</button>
+            </div>
+        </div>
+
+        <!-- 2. Zadig & Voltaire -->
+        <div class="product-card" data-category="women">
+            <div class="badge">Новинка</div>
+            <div class="img-wrapper"><img src="https://avatars.mds.yandex.net/i?id=0f57e927b63eade4c71ebfa77cba71cf4555a305-4275699-images-thumbs&n=13" alt="Zadig & Voltaire"></div>
+            <div class="card-info">
+                <span class="category">Zadig & Voltaire</span>
+                <h3>This is Her</h3>
+                <div class="price-row">
+                    <span class="price">9 800 ₽</span>
+                    <button class="more-btn" onclick="showDetails('This is Her', 'Дерзкий и чувственный аромат. Ноты: розовый перец, жасмин, сандаловое дерево, кашемировое дерево и ваниль.')">Подробнее →</button>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('This is Her', 9800)">В корзину</button>
+            </div>
+        </div>
+
+        <!-- 3. Signorina Libera -->
+        <div class="product-card" data-category="women">
+            <div class="img-wrapper"><img src="https://avatars.mds.yandex.net/i?id=7edce355f391b341ea19a3b837d3bb10b85abccd-3932796-images-thumbs&n=13" alt="Signorina Libera"></div>
+            <div class="card-info">
+                <span class="category">Salvatore Ferragamo</span>
+                <h3>Signorina Libera</h3>
+                <div class="price-row">
+                    <span class="price">8 400 ₽</span>
+                    <button class="more-btn" onclick="showDetails('Signorina Libera', 'Свежий и современный цветочно-фруктовый аромат. Ноты: итальянский бергамот, груша, пион и белый мускус.')">Подробнее →</button>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Signorina Libera', 8400)">В корзину</button>
+            </div>
+        </div>
+
+        <!-- 4. Trussardi -->
+        <div class="product-card" data-category="women">
+            <div class="img-wrapper"><img src="https://avatars.mds.yandex.net/i?id=3b4b83440c11ae3e8a7cd4e59a223286db70cc06-3560695-images-thumbs&n=13" alt="Trussardi"></div>
+            <div class="card-info">
+                <span class="category">Trussardi</span>
+                <h3>Trussardi Donna Eau de Parfum</h3>
+                <div class="price-row">
+                    <span class="price">6 200 ₽</span>
+                    <button class="more-btn" onclick="showDetails('Trussardi Donna', 'Элегантный и обволакивающий аромат. Ноты: юзу, нероли, жасмин, тубероза и пачули.')">Подробнее →</button>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Trussardi Donna', 6200)">В корзину</button>
+            </div>
+        </div>
+
+        <!-- 5. Black Opium YSL -->
+        <div class="product-card" data-category="women">
+            <div class="badge">Хит</div>
+            <div class="img-wrapper"><img src="https://avatars.mds.yandex.net/i?id=b455a64ced0c13215b538664eefd5fc9ac65a5f3-12569904-images-thumbs&n=13" alt="Black Opium"></div>
+            <div class="card-info">
+                <span class="category">Yves Saint Laurent</span>
+                <h3>Black Opium</h3>
+                <div class="price-row">
+                    <span class="price">15 300 ₽</span>
+                    <button class="more-btn" onclick="showDetails('Black Opium', 'Сладкий, кофейный и манкий аромат для роковых женщин. Ноты: розовый перец, кофе, жасмин и ваниль.')">Подробнее →</button>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Black Opium', 15300)">В корзину</button>
+            </div>
+        </div>
+
+        <!-- 6. Juliette has a gun -->
+        <div class="product-card" data-category="women">
+            <div class="img-wrapper"><img src="https://avatars.mds.yandex.net/i?id=10a613f3d72419575d58b0d9d74ba7335b3491dd-5231505-images-thumbs&n=13" alt="Juliette has a gun"></div>
+            <div class="card-info">
+                <span class="category">Juliette Has A Gun</span>
+                <h3>Not A Perfume</h3>
+                <div class="price-row">
+                    <span class="price">11 000 ₽</span>
+                    <button class="more-btn" onclick="showDetails('Not A Perfume', 'Минималистичный аромат, состоящий из одного компонента — амброксана. Звучит по-разному на каждом человеке.')">Подробнее →</button>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Not A Perfume', 11000)">В корзину</button>
+            </div>
+        </div>
+
+        <!-- 7. Versace Bright Crystal -->
+        <div class="product-card" data-category="women">
+            <div class="img-wrapper"><img src="https://avatars.mds.yandex.net/i?id=a077c5cf98aac24f99efe046fc0aef60abe5e0c2-5221728-images-thumbs&n=13" alt="Versace Bright Crystal"></div>
+            <div class="card-info">
+                <span class="category">Versace</span>
+                <h3>Bright Crystal</h3>
+                <div class="price-row">
+                    <span class="price">7 900 ₽</span>
+                    <button class="more-btn" onclick="showDetails('Bright Crystal', 'Кристально чистый, свежий и женственный аромат. Ноты: гранат, юзу, пион, лотос, мускус и махагони.')">Подробнее →</button>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Bright Crystal', 7900)">В корзину</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Блок с картой -->
+    <section class="map-section">
+        <h2>Наши бутики</h2>
+        <p>Приезжайте, чтобы послушать ароматы вживую.</p>
+        
+        <div class="map-container">
+            <!-- Карта Москвы -->
+            <iframe src="https://yandex.ru/map-widget/v1/?ll=37.617700%2C55.755800&z=10" width="100%" height="400" frameborder="0"></iframe>
+        </div>
+        
+        <div class="address-list">
+            <div class="address-item">📍 <b>Центр</b> — ул. Тверская, 1</div>
+            <div class="address-item">📍 <b>Таганская</b> — ул. Никольская, 3</div>
+            <div class="address-item">📍 <b>Пресня</b> — ул. 1905 года, 7</div>
+        </div>
+    </section>
+
+    <!-- Модальное окно "Подробнее" -->
+    <div id="details-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="modal-title"></h2>
+            <p id="modal-desc"></p>
+            <button onclick="closeDetails()">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно Корзины -->
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Ваша корзина</h2>
+            <div id="cart-items"></div>
+            <h3>Итого: <span id="cart-total">0</span> ₽</h3>
+            <button class="checkout-btn" onclick="openCheckout()">Перейти к оформлению</button>
+            <button class="close-btn" onclick="toggleCart()">Продолжить покупки</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно Формы заказа -->
+    <div id="checkout-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Оформление заказа</h2>
+            <p style="margin-bottom: 15px;">Введите ваши данные, и мы свяжемся с вами.</p>
+            <input type="text" id="name-input" placeholder="Ваше имя" class="form-input">
+            <input type="tel" id="phone-input" placeholder="Ваш телефон" class="form-input">
+            <button class="checkout-btn" onclick="submitOrder()">Подтвердить заказ</button>
+            <button class="close-btn" onclick="closeCheckout()">Назад в корзину</button>
+        </div>
+    </div>
+
+    <!-- Всплывающее уведомление -->
+    <div id="toast" class="toast">Товар добавлен в корзину!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
